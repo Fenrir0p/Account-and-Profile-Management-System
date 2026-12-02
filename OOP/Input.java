@@ -12,6 +12,7 @@ import Authentication.SignUp;
 
         initializeObjects();
         Menu(scan);
+
     }
 
     public static void initializeObjects() {
@@ -35,22 +36,13 @@ import Authentication.SignUp;
         int choice = scan.nextInt();
         scan.nextLine();
 
-        switch(choice){
-
-            case 1:
-
-                SignIn.SignedIn(scan);
-
-                break;
-
-            case 2:
-
-                SignUp.SignedUp(scan);
-                break;
-
-            default:
-                System.out.println("Invalid choice");
-
+        if(choice == 1 ){
+            SignIn.SignedIn(scan);
+        }else if(choice == 2){
+            SignUp.SignedUp(scan);
+        }else{
+            System.out.println("Invalid choice.");
         }
+
     }
 }
