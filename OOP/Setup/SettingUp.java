@@ -81,56 +81,42 @@ public class SettingUp {
 
         if(choice == 1){
 
-            System.out.print(
-                    "First Name: ");
+            System.out.print("First Name: ");
 
-            user.setFirstName(
-                    scan.nextLine());
+            user.setFirstName(scan.nextLine());
 
-            System.out.print(
-                    "Last Name: ");
+            System.out.print("Last Name: ");
 
-            user.setLastName(
-                    scan.nextLine());
+            user.setLastName(scan.nextLine());
 
-            System.out.println(
-                    "Personal Details Saved!");
+            System.out.println("Personal Details Saved!");
         }
     }
 
     public static void ContactDetails(
             Scanner scan)
     {
-        PersonalInfo user =
-                SignIn.currentUser;
+        PersonalInfo user = SignIn.currentUser;
 
-        System.out.println(
-                "\n=== Contact Details ===");
+        System.out.println("\n=== Contact Details ===");
 
-        System.out.println(
-                "1. Fill Contact Details");
+        System.out.println("1. Fill Contact Details");
 
-        System.out.println(
-                "2. Skip");
+        System.out.println("2. Skip");
 
-        System.out.print(
-                "Enter Choice: ");
+        System.out.print("Enter Choice: ");
 
-        int choice =
-                scan.nextInt();
+        int choice = scan.nextInt();
 
         scan.nextLine();
 
         if(choice == 1){
 
-            System.out.print(
-                    "Phone Number: ");
+            System.out.print("Phone Number: ");
 
-            user.setPhoneNumber(
-                    scan.nextLine()  );
+            user.setPhoneNumber(scan.nextLine()  );
 
-            System.out.println(
-                    "Contact Details Saved!");
+            System.out.println("Contact Details Saved!");
         }
     }
 
@@ -140,17 +126,13 @@ public class SettingUp {
         PersonalInfo user =
                 SignIn.currentUser;
 
-        System.out.println(
-                "\n=== Security Details ===");
+        System.out.println("\n=== Security Details ===");
 
-        System.out.println(
-                "1. Setup Security Question");
+        System.out.println("1. Setup Security Question");
 
-        System.out.println(
-                "2. Skip");
+        System.out.println("2. Skip");
 
-        System.out.print(
-                "Enter Choice: ");
+        System.out.print("Enter Choice: ");
 
         int choice =
                 scan.nextInt();
@@ -159,24 +141,20 @@ public class SettingUp {
 
         if(choice == 1){
 
-            System.out.print(
-                    "Security Question: ");
+            System.out.print("Security Question: ");
 
-            user.setSecurityQuestion(
-                    scan.nextLine());
+            user.setSecurityQuestion(scan.nextLine());
 
-            System.out.print(
-                    "Answer: ");
+            System.out.print("Answer: ");
 
-            user.setSecurityAnswer(
-                    scan.nextLine());
+            user.setSecurityAnswer(scan.nextLine());
 
-            System.out.println(
-                    "Security Details Saved!");
+            System.out.println("Security Details Saved!");
         }
     }
 
     public static void UserAccount(Scanner scan){
+
         System.out.println("1.Coninue to Profile: ");
         System.out.println("2.Home");
 
