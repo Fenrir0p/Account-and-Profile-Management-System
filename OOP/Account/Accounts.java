@@ -8,7 +8,7 @@ import java.util.Scanner;
 
 public class Accounts {
 
-    public static void Profile(Scanner scan){
+    public static void ViewProfile(Scanner scan){
 
         ProfileDetails(
                 SignIn.currentUser,

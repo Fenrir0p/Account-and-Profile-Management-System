@@ -5,7 +5,7 @@ public class Home {
 
     public static void UserHome(Scanner scan){
 
-        System.out.println("1. Profile");
+        System.out.println("1. View Profile");
         System.out.println("6. Settings");
         System.out.println("7. Logout");
 
@@ -17,7 +17,7 @@ public class Home {
         switch (choice){
                 case 1:
 
-                Accounts.Profile(scan);
+                Accounts.ViewProfile(scan);
 
                 break;
 

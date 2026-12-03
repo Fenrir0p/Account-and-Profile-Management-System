@@ -185,7 +185,7 @@ public class SettingUp {
         scan.nextLine();
 
         if (choice == 1){
-            Accounts.Profile(scan);
+            Accounts.ViewProfile(scan);
         }else {
             Home.UserHome(scan);
         }
