@@ -72,7 +72,7 @@ public class SignIn {
                 }
                 else{
 
-                    Home.UserHome(scan);
+                    Home.Dashboard(scan);
 
                 }
             }

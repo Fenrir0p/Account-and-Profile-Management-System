@@ -165,7 +165,7 @@ public class SettingUp {
         if (choice == 1){
             Accounts.ViewProfile(scan);
         }else {
-            Home.UserHome(scan);
+            Home.Dashboard(scan);
         }
     }
 }

@@ -3,7 +3,7 @@ import java.util.Scanner;
 
 public class Home {
 
-    public static void UserHome(Scanner scan){
+    public static void Dashboard (Scanner scan){
 
         System.out.println("1. View Profile");
         System.out.println("6. Settings");
