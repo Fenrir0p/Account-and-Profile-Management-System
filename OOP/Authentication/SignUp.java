@@ -19,7 +19,6 @@ public class SignUp {
         System.out.print("Confirm Password: ");
         String confirmPassword = scan.nextLine();
 
-        // Check if passwords match
         if (!password.equals(confirmPassword)) {
             System.out.println("Passwords do not match.");
             return;
@@ -64,7 +63,6 @@ public class SignUp {
             return;
         }
 
-        // Create the object AFTER validation
         user = new PersonalInfo(gmail, password);
 
         AccountStorage.users.add(user);

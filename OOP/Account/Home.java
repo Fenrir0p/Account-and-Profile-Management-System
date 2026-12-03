@@ -6,10 +6,6 @@ public class Home {
     public static void UserHome(Scanner scan){
 
         System.out.println("1. Profile");
-        System.out.println("2. Deposit");
-        System.out.println("3. Withdraw");
-        System.out.println("4. Bills");
-        System.out.println("5. Transactions");
         System.out.println("6. Settings");
         System.out.println("7. Logout");
 
@@ -25,6 +21,12 @@ public class Home {
             case 2:
 
                 break;
+            case 3:
+
+                break;
+
+                default:
+                    System.out.println("Invalid choice");
         }
     }
 }
