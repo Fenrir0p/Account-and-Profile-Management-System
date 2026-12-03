@@ -15,18 +15,23 @@ public class Home {
 
 
         switch (choice){
-            case 1:
+                case 1:
+
                 Accounts.Profile(scan);
-                break;
-            case 2:
-
-                break;
-            case 3:
 
                 break;
 
-                default:
+                case 2:
+
+                break;
+
+                case 3:
+
+                break;
+
+                default:{
                     System.out.println("Invalid choice");
+                }
         }
     }
 }

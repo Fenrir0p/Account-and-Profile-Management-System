@@ -71,40 +71,40 @@ public class Accounts {
         scan.nextLine();
 
         switch (choice){
-            case 1:
+                case 1:
 
                 System.out.print("Enter new Username: ");
                 user.setUsername(scan.nextLine());
 
                 break;
-            case 2:
+                case 2:
 
                 System.out.print("Enter new First Name: ");
                 user.setFirstName(scan.nextLine());
 
                 break;
 
-            case 3:
+                case 3:
 
                 System.out.print("Enter last Name: ");
                 user.setLastName(scan.nextLine());
 
                 break;
 
-            case 4:
+                case 4:
 
                 System.out.println("Enter new Gmail: ");
                 user.setGmail(scan.nextLine());
 
                 break;
 
-            case 5:
+                 case 5:
 
                 System.out.print("Enter Phone Number: ");
                 user.setPhoneNumber(scan.nextLine());
 
                 break;
-            case 6:
+                case 6:
 
                 ChangePass(scan, user);
 
