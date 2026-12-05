@@ -1,0 +1,4 @@
+package TypeOfUsers;
+
+class Users {
+}
