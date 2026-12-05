@@ -15,12 +15,8 @@ public class Accounts {
 
     }
 
-    public static void ProfileDetails(
-            PersonalInfo user,
-            Scanner scan)
+    public static void ProfileDetails(PersonalInfo user, Scanner scan)
     {
-
-
         System.out.println("Profile Details");
 
         System.out.println("NickName: " + user.getUsername());
@@ -37,8 +33,30 @@ public class Accounts {
 
         System.out.println("-------------------------------------");
 
-        System.out.print("Edit Profile Details Type Yes or No: ");
+        System.out.println("1. Edit Profile");
+        System.out.println("2. Return To Home");
 
+        System.out.print("Enter Choice: ");
+        int choice = scan.nextInt();
+        scan.nextLine();
+
+        while (true){
+
+            if (choice == 1 ){
+                EditProfileChoice(scan,user);
+            }else if(choice == 2){
+                ReturnHomeChoice(scan);
+            }else {
+                System.out.println("Invalid Choice");
+                return;
+            }
+
+        }
+
+    }
+
+    public static void EditProfileChoice(Scanner scan, PersonalInfo user){
+        System.out.println("Edit Profile Details Type Yes or No");
         String answer = scan.nextLine().trim();
 
         if (answer.equalsIgnoreCase("yes")) {
@@ -48,7 +66,17 @@ public class Accounts {
         } else {
             System.out.println("Please type Yes or No.");
         }
+    }
 
+    public static void ReturnHomeChoice(Scanner scan){
+        System.out.println("Return To Home: ");
+        int Home = scan.nextInt();
+
+        if(Home == 1 ){
+            Account.Home.Dashboard(scan);
+        }else {
+            System.out.println("Invalid Input");
+        }
     }
 
     public static void EditProfile(Scanner scan,

@@ -1,4 +1,6 @@
 package Account;
+import Authentication.SignIn;
+import Inputs.Input;
 import java.util.Scanner;
 
 public class Home {
@@ -15,20 +17,25 @@ public class Home {
 
         switch (choice){
                 case 1:
-
-                Accounts.ViewProfile(scan);
-
+                    Accounts.ViewProfile(scan);
                 break;
 
                 case 2:
-
-
-
+                    Logout(scan);
                 break;
 
                 default:{
                     System.out.println("Invalid choice");
                 }
         }
+    }
+
+    public static void Logout (Scanner scan){
+
+        System.out.println("Successfully Logged Out");
+
+        SignIn.currentUser = null;
+
+        Input.Menu(scan);
     }
 }

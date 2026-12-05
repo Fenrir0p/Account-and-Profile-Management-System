@@ -1,10 +1,12 @@
+package Inputs;
+
 import java.util.Scanner;
 import Authentication.SignIn;
 import Database.AccountInfos;
 import Database.AccountStorage;
 import Authentication.SignUp;
 
- class Input {
+ public class Input {
 
      static Scanner scan;
 
