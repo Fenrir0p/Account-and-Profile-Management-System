@@ -1,8 +1,13 @@
 package Authentication;
 
-import Account.Home;
+import Database.AccountInfos;
+import Database.AccountStorage;
 import PersonalDatas.PersonalInfo;
 import Setup.SettingUp;
+import TypeOfUsers.AdminUsers;
+import TypeOfUsers.RegularUsers;
+import TypeOfUsers.Users;
+
 import java.util.Scanner;
 
 public class SignIn {
@@ -10,72 +15,47 @@ public class SignIn {
     public static PersonalInfo currentUser;
 
     public static void SignedIn(Scanner scan) {
+        AccountStorage.loadAccounts();
 
-        if(SignUp.user == null){
-            System.out.println(
-                    "Please Create an Account First"
-            );
-            return;
-        }
+        while (true) {
+            System.out.print("Enter Gmail: ");
+            String userInput = scan.nextLine().trim();
 
-        boolean loggedIn = false;
+            System.out.print("Enter Password: ");
+            String password = scan.nextLine();
 
-        while(!loggedIn){
+            // Admins use predefined credentials and do not sign up.
+            if (AdminAccount.matches(userInput, password)) {
+                System.out.println("Welcome, Admin!");
 
-            System.out.print(
-                    "Enter Gmail: "
-            );
+                Users userType = new AdminUsers(scan);
+                userType.login();
+                userType.displayMenu();
+                return;
+            }
 
-            String userInput =
-                    scan.nextLine();
+            // Find the regular account saved for this Gmail.
+            PersonalInfo user = AccountStorage.findByGmail(userInput);
 
-            PersonalInfo user =
-                    SignUp.user;
-
-            if(!userInput.equals(
-                    user.getGmail()))
-            {
-                System.out.println(
-                        "Account Does not Exist"
-                );
+            if (user == null || !password.equals(user.getPassword())) {
+                System.out.println("Invalid email or password.");
                 continue;
             }
 
-            System.out.print(
-                    "Enter Password: "
-            );
+            currentUser = user;
+            AccountInfos.loadUserInfos(currentUser);
 
-            String password =
-                    scan.nextLine();
+            System.out.println("Welcome!");
 
-            if(!password.equals(
-                    user.getPassword()))
-            {
-                System.out.println(
-                        "Wrong Password!"
-                );
+            if (!currentUser.isSetUpComplete()) {
+                SettingUp.SetUp(scan);
+                AccountInfos.saveUserInfos(currentUser);
             }
-            else{
 
-                System.out.println(
-                        "Welcome!!"
-                );
-
-                loggedIn = true;
-
-                currentUser = user;
-
-                if(!currentUser.isSetUpComplete()){
-
-                    SettingUp.SetUp(scan);
-
-                }
-                else{
-
-                    Home.Dashboard(scan);
-
-                }
-            }
+            Users userType = new RegularUsers(scan);
+            userType.login();
+            userType.displayMenu();
+            return;
         }
     }
 }

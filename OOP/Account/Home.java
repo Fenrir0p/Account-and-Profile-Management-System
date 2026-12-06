@@ -2,10 +2,12 @@ package Account;
 import Authentication.SignIn;
 import Inputs.Input;
 import java.util.Scanner;
+import TypeOfUsers.RegularUsers;
+import TypeOfUsers.Users;
 
 public class Home {
 
-    public static void Dashboard (Scanner scan){
+    public static void Dashboard (Scanner scan) {
 
         System.out.println("1. View Profile");
         System.out.println("2. Logout");
@@ -21,7 +23,8 @@ public class Home {
                 break;
 
                 case 2:
-                    Logout(scan);
+                    Users UserType = new RegularUsers(scan);
+                    UserType.logout();
                 break;
 
                 default:{
