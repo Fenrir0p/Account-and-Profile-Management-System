@@ -8,7 +8,7 @@ public class Home {
     public static void Dashboard (Scanner scan){
 
         System.out.println("1. View Profile");
-        System.out.println("7. Logout");
+        System.out.println("2. Logout");
 
         System.out.print("Enter your choice: ");
         int choice = scan.nextInt();

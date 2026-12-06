@@ -56,7 +56,7 @@ public class Accounts {
     }
 
     public static void EditProfileChoice(Scanner scan, PersonalInfo user){
-        System.out.println("Edit Profile Details Type Yes or No");
+        System.out.print("Edit Profile Details Type Yes or No: ");
         String answer = scan.nextLine().trim();
 
         if (answer.equalsIgnoreCase("yes")) {
@@ -69,7 +69,7 @@ public class Accounts {
     }
 
     public static void ReturnHomeChoice(Scanner scan){
-        System.out.println("Return To Home: ");
+        System.out.println("Type 1 to Home: ");
         int Home = scan.nextInt();
 
         if(Home == 1 ){
@@ -89,9 +89,8 @@ public class Accounts {
             System.out.println("2.First Name: " + user.getFirstName());
             System.out.println("3.Last Name:  " + user.getLastName());
             System.out.println("4.Gmail:  " + user.getGmail());
-            System.out.println("5.Phone Number:  " + user.getPhoneNumber());
-            System.out.println("6.Change Password: ");
-            System.out.println("7.Back");
+            System.out.println("5.Change Password: ");
+            System.out.println("6.Back");
 
             System.out.print("Enter Your choice: ");
             int choice = scan.nextInt();
@@ -116,25 +115,17 @@ public class Accounts {
                     break;
 
                     case 4:
-                        System.out.println("Enter new Gmail: ");
-                        user.setGmail(scan.nextLine());
-                        AccountInfos.saveUserInfos(user);
+                        ChangeGmail(scan, user);
                     break;
 
                     case 5:
-                        System.out.print("Enter Phone Number: ");
-                        user.setPhoneNumber(scan.nextLine());
-                        AccountInfos.saveUserInfos(user);
+                        ChangePass(scan, user);
                     break;
 
                     case 6:
-                         ChangePass(scan, user);
-                    break;
-
-                    case 7:
                         ProfileDetails(user, scan);
                         break;
-                    case 8:
+                    case 7:
 
                     return;
 
@@ -149,6 +140,34 @@ public class Accounts {
 
         }
 
+    }
+    public static void ChangeGmail(Scanner scan, PersonalInfo user)
+    {
+
+        System.out.print("Current Gmail: ");
+        String currentGmail = scan.nextLine();
+
+        if(!currentGmail.equals(user.getGmail()))
+        {
+            System.out.println("Gmail do not match!");
+            return;
+        }
+
+        System.out.print("New Gmail:");
+        String newGmail = scan.nextLine();
+
+        System.out.print("Confirm Gmail:");
+        String confirmGmail = scan.nextLine();
+
+        if(!confirmGmail.equals(newGmail)){
+            System.out.println("Gmail do not match!");
+            return;
+        }
+        user.setGmail(newGmail);
+
+        AccountStorage.saveAccount(user);
+
+        System.out.println("Gmail Updated!");
     }
 
     public static void ChangePass (Scanner scan, PersonalInfo user){
