@@ -3,8 +3,8 @@ package Database;
 import PersonalDatas.PersonalInfo;
 
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
@@ -76,7 +76,9 @@ public class AccountInfos {
     private static String makePrefix(String gmail) {
         String encodedGmail = Base64.getUrlEncoder()
                 .withoutPadding()
-                .encodeToString(gmail.toLowerCase().getBytes(StandardCharsets.UTF_8));
+                .encodeToString(
+                        gmail.toLowerCase().getBytes(StandardCharsets.UTF_8)
+                );
 
         return "user." + encodedGmail + ".";
     }

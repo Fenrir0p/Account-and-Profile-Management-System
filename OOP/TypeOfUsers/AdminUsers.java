@@ -1,14 +1,16 @@
 package TypeOfUsers;
 
-import java.util.Scanner;
 import Account.AdminManagement;
+import java.util.Scanner;
 
 public class AdminUsers extends Users {
+
     private final Scanner scan;
-    private final AdminManagement adminManagement = new AdminManagement();
+    private final AdminManagement adminManagement;
 
     public AdminUsers(Scanner scan) {
         this.scan = scan;
+        this.adminManagement = new AdminManagement(scan);
     }
 
     @Override
@@ -36,17 +38,17 @@ public class AdminUsers extends Users {
 
             switch (choice) {
                 case "1":
-                    adminManagement.manageUsers();
+                    adminManagement.showMenu();
                     break;
                 case "2":
-                    adminManagement.reviewRecords();
+                    adminManagement.listUsers();
                     break;
                 case "3":
                     running = false;
                     logout();
                     break;
                 default:
-                    System.out.println("Invalid choice");
+                    System.out.println("Invalid choice.");
             }
         }
     }
